@@ -1,5 +1,5 @@
 
-    
+
     // Scroll effect
     window.addEventListener('scroll', () => {
       const header = document.querySelector('header');
@@ -9,6 +9,15 @@
         header.classList.remove('scrolled');
       }
     });
+
+
+    /*form */
+const createCard = document.getElementById('create-btn');
+const formCont = document.getElementById('form-container');
+
+createCard.addEventListener('click', () =>{
+  formCont.classList.toggle('inVisible');
+})
 
     // Search open/close
     const searchWrapper = document.getElementById('searchWrapper');

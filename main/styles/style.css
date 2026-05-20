@@ -3,8 +3,8 @@ body {
   background: linear-gradient(135deg, #0a0e1a 0%, #0d1230 40%, #1a0a2e 100%);
   min-height: 100vh;
 }
-main{
-  padding:  60px calc(50% - 555px) 57px;
+main {
+  padding: 60px calc(50% - 555px) 57px;
 }
 
 /* ===== GLOW BLOBS ===== */
@@ -348,22 +348,284 @@ nav {
   text-align: center;
   align-items: center;
   padding: 70px 15px;
-  background: linear-gradient( rgba(99, 101, 241, 0.651), rgba(169, 85, 247, 0.651));
+  background: linear-gradient(
+    rgba(99, 101, 241, 0.651),
+    rgba(169, 85, 247, 0.651)
+  );
   border: 2px dashed gray;
   border-radius: 5px;
 }
-.create-card{
+.create-card {
   background-color: rgb(0, 167, 0);
   transition: 0.3s ease;
-  border: 1px solid gray;
+  border: 1px solid rgb(128, 128, 128);
   border-radius: 4px;
-
 }
-.create-card:hover{
+.create-card:hover {
   cursor: pointer;
-    background-color: rgb(0, 216, 0);
-    scale: calc(1.090);
+  background-color: rgb(0, 216, 0);
+  scale: calc(1.09);
 }
-.create-card:active{
+.create-card:active {
   background-color: rgb(0, 156, 0);
+}
+
+.add-form .form {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  gap: 8px;                
+}
+.add-form {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: 180px;                       /* расстояние между карточкой и формой */
+  max-width: 1500px;
+    background: radial-gradient(
+    
+    rgba(55, 42, 247, 0.596) 40%,
+    transparent 70%);
+  margin: 40px auto;                /* центрируем по горизонтали */
+  padding: 30px;
+  border: 2px solid red;            /* убери, если рамка не нужна */
+  border-radius: 12px;
+  min-height: 80vh;
+}
+.add-form .form label {
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.add-form .form input {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  background: #fff;
+  outline: none;
+  width: 250px;
+}
+/* === ОБЩИЙ КОНТЕЙНЕР СЕКЦИИ === */
+.character-sheet-section {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* Убираем светлый фон, чтобы секция сливалась с фоном сайта */
+  background: transparent;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  color: #e4e6eb;
+}
+
+/* === КАРТОЧКА ФОРМЫ === */
+#form-container {
+  /* Полупрозрачный тёмный фон с эффектом "стекла" */
+  background: rgba(30, 27, 75, 0.6); 
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  max-width: 800px;
+  width: 100%;
+  padding: 35px 40px;
+  border-radius: 16px;
+  
+  /* Светящаяся фиолетовая обводка */
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 
+              0 0 0 1px rgba(139, 92, 246, 0.1) inset;
+}
+
+#form-container h2 {
+  margin: 0 0 8px 0;
+  /* Градиентный текст в тон логотипу */
+  background: linear-gradient(135deg, #a78bfa 0%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 30px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.subtitle {
+  text-align: center;
+  color: #9ca3af;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+/* === СЕТКА ФОРМЫ === */
+.character-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 15px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* === ПОДПИСИ === */
+label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #c4b5fd; /* Светло-фиолетовый */
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+/* === ПОЛЯ ВВОДА === */
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  
+  /* Тёмный фон поля */
+  background: rgba(15, 12, 41, 0.7);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 8px;
+  
+  color: #f3f4f6;
+  font-size: 15px;
+  font-family: inherit;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+/* Цвет плейсхолдеров */
+input::placeholder,
+textarea::placeholder {
+  color: #6b7280;
+}
+
+/* Стрелка в select делается белой */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a78bfa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 40px;
+}
+
+select option {
+  background: #1e1b4b;
+  color: #f3f4f6;
+}
+
+/* Загрузка файла */
+input[type="file"] {
+  padding: 10px;
+  border: 1px dashed rgba(139, 92, 246, 0.4);
+  background: rgba(15, 12, 41, 0.4);
+  cursor: pointer;
+  color: #c4b5fd;
+}
+
+input[type="file"]::file-selector-button {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-right: 12px;
+  transition: opacity 0.2s;
+}
+
+input[type="file"]::file-selector-button:hover {
+  opacity: 0.85;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.5;
+}
+
+/* === ФОКУС НА ПОЛЯХ === */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #8b5cf6;
+  background: rgba(15, 12, 41, 0.9);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+/* === КНОПКА ОТПРАВКИ === */
+.submit-btn {
+  /* Фиолетовый градиент в тон сайта */
+  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  color: white;
+  border: none;
+  padding: 15px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+  background: linear-gradient(135deg, #a78bfa 0%, #818cf8 100%);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* === АДАПТИВНОСТЬ === */
+@media (max-width: 600px) {
+  #form-container {
+    padding: 25px 20px;
+  }
+  
+  .form-row, .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  #form-container h2 {
+    font-size: 24px;
+  }
+}
+
+
+/*скрытие*/
+.hidden {
+  display: none;
+}
+.inVisible{
+  display: block;
 }
