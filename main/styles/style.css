@@ -373,22 +373,19 @@ nav {
 .add-form .form {
   display: flex;
   flex-direction: column;
-  align-items: center; 
-  gap: 8px;                
+  align-items: center;
+  gap: 8px;
 }
 .add-form {
   display: flex;
   position: relative;
   flex-direction: column;
-  gap: 180px;                       /* расстояние между карточкой и формой */
+  gap: 180px; /* расстояние между карточкой и формой */
   max-width: 1500px;
-    background: radial-gradient(
-    
-    rgba(55, 42, 247, 0.596) 40%,
-    transparent 70%);
-  margin: 40px auto;                /* центрируем по горизонтали */
+  background: radial-gradient(rgba(55, 42, 247, 0.596) 40%, transparent 70%);
+  margin: 40px auto; /* центрируем по горизонтали */
   padding: 30px;
-  border: 2px solid red;            /* убери, если рамка не нужна */
+  border: 2px solid red; /* убери, если рамка не нужна */
   border-radius: 12px;
   min-height: 80vh;
 }
@@ -408,7 +405,7 @@ nav {
 }
 /* === ОБЩИЙ КОНТЕЙНЕР СЕКЦИИ === */
 .character-sheet-section {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   /* Убираем светлый фон, чтобы секция сливалась с фоном сайта */
   background: transparent;
   padding: 40px 20px;
@@ -420,19 +417,20 @@ nav {
 /* === КАРТОЧКА ФОРМЫ === */
 #form-container {
   /* Полупрозрачный тёмный фон с эффектом "стекла" */
-  background: rgba(30, 27, 75, 0.6); 
+  background: rgba(30, 27, 75, 0.6);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  
+
   max-width: 800px;
   width: 100%;
   padding: 35px 40px;
   border-radius: 16px;
-  
+
   /* Светящаяся фиолетовая обводка */
   border: 1px solid rgba(139, 92, 246, 0.3);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 
-              0 0 0 1px rgba(139, 92, 246, 0.1) inset;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(139, 92, 246, 0.1) inset;
 }
 
 #form-container h2 {
@@ -502,12 +500,12 @@ select,
 textarea {
   width: 100%;
   padding: 12px 14px;
-  
+
   /* Тёмный фон поля */
   background: rgba(15, 12, 41, 0.7);
   border: 1px solid rgba(139, 92, 246, 0.25);
   border-radius: 8px;
-  
+
   color: #f3f4f6;
   font-size: 15px;
   font-family: inherit;
@@ -611,21 +609,55 @@ textarea:focus {
   #form-container {
     padding: 25px 20px;
   }
-  
-  .form-row, .form-row-2 {
+
+  .form-row,
+  .form-row-2 {
     grid-template-columns: 1fr;
   }
-  
+
   #form-container h2 {
     font-size: 24px;
   }
 }
 
+#close-btn {
+  display: flex;
+  position: absolute;
+  background: none;
+  border: 0px solid;
+  fill: rgb(150, 142, 142);
+  transition: all 0.3s ease;
+  top: 20px;
+  right: 20px;
+  justify-content: end;
+  align-items: center;
+  text-align: center;
+}
 
+#close-btn:hover{
+  transform: scale(1.200);
+  fill: white;
+  cursor: pointer;
+}
+
+#close-btn:active{
+fill: rgb(161, 152, 152);
+}
 /*скрытие*/
 .hidden {
-  display: none;
+  opacity: 0;
+  transform: translateY(-20px); /* Смещение вверх */
+  visibility: hidden;
+  transition: all 0.5s ease; /* Скорость анимации — 0.5 сек */
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
 }
-.inVisible{
-  display: block;
+.inVisible {
+  opacity: 1;
+  transform: translateY(0); /* Возвращаем на место */
+  visibility: visible;
+  transition: all 0.5s ease;
+  height: auto;
 }

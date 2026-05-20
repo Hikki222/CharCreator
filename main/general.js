@@ -1,5 +1,3 @@
-
-
     // Scroll effect
     window.addEventListener('scroll', () => {
       const header = document.querySelector('header');
@@ -11,12 +9,16 @@
     });
 
 
-    /*form */
+    /*FORM */
 const createCard = document.getElementById('create-btn');
 const formCont = document.getElementById('form-container');
+const closeform = document.getElementById('close-btn');
 
 createCard.addEventListener('click', () =>{
   formCont.classList.toggle('inVisible');
+})
+closeform.addEventListener('click', () =>{
+  formCont.classList.remove('inVisible');
 })
 
     // Search open/close
