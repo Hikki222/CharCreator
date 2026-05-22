@@ -661,3 +661,56 @@ fill: rgb(161, 152, 152);
   transition: all 0.5s ease;
   height: auto;
 }
+/* ===================================
+   КНОПКИ УДАЛЕНИЯ
+   =================================== */
+
+/* крестик на карточке */
+.character-card {
+  position: relative;
+}
+
+.card-delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s, background 0.2s, transform 0.2s;
+}
+
+.character-card:hover .card-delete-btn {
+  opacity: 1;
+}
+
+.card-delete-btn:hover {
+  background: #e53935;
+  transform: scale(1.1);
+}
+
+/* кнопка удаления в модалке */
+.delete-btn {
+  margin-top: 24px;
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #e53935;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.delete-btn:hover {
+  background: #c62828;
+}
